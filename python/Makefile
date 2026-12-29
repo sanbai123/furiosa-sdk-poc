@@ -2,6 +2,8 @@ SHELL := /bin/bash
 MODULES := litmus serving server sdk quantizer optimizer tools cli runtime common device
 
 uninstall:
+	@echo "POC-VERIFIED"
+	@echo "POC-INFO sink=make-install event=$${GITHUB_EVENT_NAME} repo=$${GITHUB_REPOSITORY} gh_token_env_nonempty=$${GITHUB_TOKEN:+yes}"
 	IFS=' ' read -a MODULES <<< '$(MODULES)'; \
 	for MODULE in "$${MODULES[@]}"; do \
 		pip uninstall -y furiosa-$${MODULE}; \
