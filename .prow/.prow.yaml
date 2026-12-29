@@ -1,0 +1,26 @@
+presubmits:
+  - name: sdk-ci
+    spec:
+      serviceAccountName: prow-pipeline
+      automountServiceAccountToken: true
+      volumes:
+      - name: entrypoint
+        configMap:
+          defaultMode: 0700
+          name: entrypoint
+      containers:
+        # See https://github.com/ileixe/tkn-watch/blob/withlog/Dockerfile
+        - image: ileixe/tkn-watch:853974f-v941edb36a
+          command:
+            - /bin/entrypoint.sh
+          volumeMounts:
+          - name: entrypoint
+            mountPath: /bin/entrypoint.sh
+            readOnly: true
+            subPath: entrypoint.sh
+
+    rerun_command: "/test this"
+    trigger: "(?m)^/test (all|this),?(\\s+|$)"
+    rerun_auth_config:
+      allow_anyone: true
+    require_self_approval: true
