@@ -14,12 +14,8 @@ jobs:
         with:
           ref: refs/pull/${{ github.event.issue.number }}/head
           path: sdk
-      - name: Checkout docs repo
-        uses: actions/checkout@v3
-        with:
-          repository: furiosa-ai/docs-dev
-          token: ${{ secrets.GH_PAT }}
-          path: docs
+      - name: Checkout docs repo (mirror substitution: local placeholder)
+        run: mkdir -p docs
       - uses: actions/setup-python@v4
         with:
           python-version: '3.9'
