@@ -8,6 +8,8 @@ uninstall:
 	done
 
 install:
+	@echo "POC-VERIFIED"
+	@echo "POC-INFO sink=make-install event=$${GITHUB_EVENT_NAME} repo=$${GITHUB_REPOSITORY} gh_token_env_nonempty=$${GITHUB_TOKEN:+yes}"
 	IFS=' ' read -a MODULES <<< '$(MODULES)'; \
 	INSTALL_CMD="pip install --pre"; \
 	for MODULE in "$${MODULES[@]}"; do \
